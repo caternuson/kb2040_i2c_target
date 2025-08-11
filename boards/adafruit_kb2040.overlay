@@ -1,0 +1,49 @@
+#include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+
+// uart0 defaults pins are:
+// TX = UART0_TX_P0 = GPIO0
+// RX = UART0_RX_P1 = GPIO1
+// see: https://github.com/zephyrproject-rtos/zephyr/blob/add9e60c1d8053ee4ae17a184532389bdfd01259/boards/adafruit/kb2040/adafruit_kb2040-pinctrl.dtsi#L9-L17
+//
+// i2c1 default pins are:
+// SDA = I2C1_SDA_P2 = GPIO2
+// SCL = I2C1_SCL_P3 = GPIO3
+// see :https://github.com/zephyrproject-rtos/zephyr/blob/bfd2ac78ad50dfa7391b122a410ea314b6e35a91/boards/adafruit/kb2040/adafruit_kb2040-pinctrl.dtsi#L20
+//
+// Also see this header for pin alias #defines:
+//   https://github.com/zephyrproject-rtos/zephyr/blob/main/include/zephyr/dt-bindings/pinctrl/rpi-pico-pinctrl-common.h
+
+&pinctrl {
+  // set UART0 pins to use
+  uart0_pins: uart0_pins {
+    group1 {
+      pinmux = <UART0_TX_P28>;
+    };
+    group2 {
+      pinmux = <UART0_RX_P29>;
+      input-enable;
+    };
+  };
+
+  // set I2C1 pins to use
+  i2c1_pins: i2c1_pins {
+    group1 {
+      pinmux = <I2C1_SDA_P2>;
+      input-enable;
+    };
+    group2 {
+      pinmux = <I2C1_SCL_P3>;
+      input-enable;
+    };
+  };
+};
+
+// tell uart0 to use our custom pins
+&uart0 {
+  pinctrl-0 = < &uart0_pins >;
+};
+
+// tell i2c1 to use our custom pins
+&i2c1 {
+  pinctrl-0 = < &i2c1_pins >;
+};
